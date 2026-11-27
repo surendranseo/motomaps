@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 130" fill="none" aria-label="MotorMap Dark Logo">
+  <rect width="460" height="130" rx="14" fill="#0B2D6B"/>
+  <!-- Icon -->
+  <path d="M68 15C56.95 15 48 23.95 48 35C48 48.8 64.68 62.8 66.6 64.35C67.41 65.01 68.59 65.01 69.4 64.35C71.32 62.8 88 48.8 88 35C88 23.95 79.05 15 68 15ZM68 42.2C63.58 42.2 60 38.62 60 34.2C60 29.78 63.58 26.2 68 26.2C72.42 26.2 76 29.78 76 34.2C76 38.62 72.42 42.2 68 42.2Z" fill="#FF6B00"/>
+  <path d="M34 40.5C34.75 37.6 37.3 35.5 40.3 35.5H49L63.8 67.9C52.6 76.1 44.1 86.4 38.7 98.6H22.6L34 40.5Z" fill="#FFFFFF"/>
+  <path d="M69 67.9L84.4 35.5H99C102.3 35.5 104.7 38.4 104.2 41.6L102.5 51.2C86 53.4 72.4 59.7 61.6 68.5L69 67.9Z" fill="#FFFFFF"/>
+  <path d="M100.7 60.1L94.2 98.6H78.1L82.4 74.5C70.2 78.8 60.2 86.6 52.6 98.6H43.3C52 81 70.5 64.8 100.7 60.1Z" fill="#FFFFFF"/>
+  <path d="M49 93.6C54.2 85.4 60.8 78.8 68.4 73.7" stroke="#0B2D6B" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="5 5"/>
+  <path d="M75.4 69.4C82.9 65.2 91.4 62 100.8 59.9" stroke="#0B2D6B" stroke-width="2.3" stroke-linecap="round" stroke-dasharray="4.5 4.5"/>
+  <!-- Wordmark -->
+  <text x="122" y="73" font-family="Manrope, Inter, Arial, sans-serif" font-weight="800" font-style="italic" font-size="54" letter-spacing="-1.5">
+    <tspan fill="#FFFFFF">Motor</tspan><tspan fill="#FF6B00">Map</tspan>
+  </text>
+  <line x1="124" y1="96" x2="184" y2="96" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.8"/>
+  <text x="282" y="101" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="600" font-style="italic" font-size="16" letter-spacing="1.6" fill="#FFFFFF">Find. List. Connect.</text>
+  <line x1="380" y1="96" x2="440" y2="96" stroke="#FFFFFF" stroke-opacity="0.7" stroke-width="1.8"/>
+</svg>

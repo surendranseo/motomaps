@@ -1,0 +1,9 @@
+node_modules/
+.next/
+.git/
+data/*.db-wal
+data/*.db-shm
+.env*.local
+.env
+*.log
+.npm-cache/
