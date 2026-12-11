@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { ShieldCheck, Lock, ArrowLeft, LogOut } from "lucide-react";
+import { ShieldCheck, Lock, ArrowLeft, LogOut, Eye, EyeOff } from "lucide-react";
 import { MotorMapLogo } from "@/components/brand/MotorMapLogo";
 
 export function AdminLoginForm({
@@ -14,6 +14,7 @@ export function AdminLoginForm({
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -111,15 +112,25 @@ export function AdminLoginForm({
               <label className="block text-xs font-semibold text-[#0B2D6B] mb-1">
                 Password
               </label>
-              <input
-                type="password"
-                required
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter administrator password"
-                className="w-full px-3 py-2.5 text-sm border border-[#E4E7EC] rounded-md focus:outline-none focus:border-[#0B2D6B]"
-              />
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  required
+                  autoComplete="current-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Enter administrator password"
+                  className="w-full px-3 py-2.5 pr-10 text-sm border border-[#E4E7EC] rounded-md focus:outline-none focus:border-[#0B2D6B]"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPassword((s) => !s)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#667085] hover:text-[#0B2D6B] cursor-pointer"
+                >
+                  {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
             </div>
 
             <button

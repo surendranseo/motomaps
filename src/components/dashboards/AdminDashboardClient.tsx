@@ -174,6 +174,7 @@ export function AdminDashboardClient({
       return null;
     }
     if (successMsg) setFeedback({ type: "ok", text: successMsg });
+    router.refresh();
     return res.data || { ok: true };
   }
 
@@ -592,13 +593,31 @@ export function AdminDashboardClient({
                       </button>
                     </td>
                     <td className="p-3 flex flex-wrap gap-1">
-                      <button type="button" onClick={() => moderateVehicle(v.id, "active")} className="inline-flex items-center gap-0.5 px-2 py-1 rounded bg-emerald-600 text-white font-semibold cursor-pointer">
-                        <Check className="w-3 h-3" /> Approve
+                      <button
+                        type="button"
+                        disabled={v.status === "active"}
+                        onClick={() => moderateVehicle(v.id, "active")}
+                        className={`inline-flex items-center gap-0.5 px-2 py-1 rounded font-semibold ${
+                          v.status === "active"
+                            ? "bg-emerald-100 text-emerald-800 border border-emerald-200 cursor-default"
+                            : "bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+                        }`}
+                      >
+                        <Check className="w-3 h-3" /> {v.status === "active" ? "Approved" : "Approve"}
                       </button>
-                      <button type="button" onClick={() => moderateVehicle(v.id, "rejected")} className="inline-flex items-center gap-0.5 px-2 py-1 rounded bg-amber-600 text-white font-semibold cursor-pointer">
-                        <X className="w-3 h-3" /> Reject
+                      <button
+                        type="button"
+                        disabled={v.status === "rejected"}
+                        onClick={() => moderateVehicle(v.id, "rejected")}
+                        className={`inline-flex items-center gap-0.5 px-2 py-1 rounded font-semibold ${
+                          v.status === "rejected"
+                            ? "bg-amber-100 text-amber-800 border border-amber-200 cursor-default"
+                            : "bg-amber-600 hover:bg-amber-700 text-white cursor-pointer"
+                        }`}
+                      >
+                        <X className="w-3 h-3" /> {v.status === "rejected" ? "Rejected" : "Reject"}
                       </button>
-                      <button type="button" onClick={() => deleteVehicle(v.id)} className="inline-flex items-center gap-0.5 px-2 py-1 rounded bg-red-600 text-white font-semibold cursor-pointer">
+                      <button type="button" onClick={() => deleteVehicle(v.id)} className="inline-flex items-center gap-0.5 px-2 py-1 rounded bg-red-600 hover:bg-red-700 text-white font-semibold cursor-pointer">
                         <Trash2 className="w-3 h-3" /> Delete
                       </button>
                     </td>
@@ -683,8 +702,30 @@ export function AdminDashboardClient({
                       </button>
                     </td>
                     <td className="p-3 space-x-1 whitespace-nowrap">
-                      <button type="button" onClick={() => updateDealer(d.id, { approvalStatus: "approved" })} className="px-2.5 py-1 rounded bg-emerald-600 text-white font-semibold cursor-pointer">Approve</button>
-                      <button type="button" onClick={() => updateDealer(d.id, { approvalStatus: "rejected" })} className="px-2.5 py-1 rounded bg-amber-600 text-white font-semibold cursor-pointer">Reject</button>
+                      <button
+                        type="button"
+                        disabled={d.approval_status === "approved"}
+                        onClick={() => updateDealer(d.id, { approvalStatus: "approved" })}
+                        className={`px-2.5 py-1 rounded font-semibold ${
+                          d.approval_status === "approved"
+                            ? "bg-emerald-100 text-emerald-800 border border-emerald-200 cursor-default"
+                            : "bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+                        }`}
+                      >
+                        {d.approval_status === "approved" ? "Approved" : "Approve"}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={d.approval_status === "rejected"}
+                        onClick={() => updateDealer(d.id, { approvalStatus: "rejected" })}
+                        className={`px-2.5 py-1 rounded font-semibold ${
+                          d.approval_status === "rejected"
+                            ? "bg-amber-100 text-amber-800 border border-amber-200 cursor-default"
+                            : "bg-amber-600 hover:bg-amber-700 text-white cursor-pointer"
+                        }`}
+                      >
+                        {d.approval_status === "rejected" ? "Rejected" : "Reject"}
+                      </button>
                       <button
                         type="button"
                         onClick={async () => {
@@ -754,8 +795,30 @@ export function AdminDashboardClient({
                       <button type="button" onClick={() => updateBusiness(b.id, { isFeatured: !b.is_featured })} className={`px-2 py-0.5 rounded font-semibold cursor-pointer ${b.is_featured ? "bg-[#FF6B00] text-white" : "border"}`}>Featured</button>
                     </td>
                     <td className="p-3 space-x-1 whitespace-nowrap">
-                      <button type="button" onClick={() => updateBusiness(b.id, { approvalStatus: "approved", claimStatus: "claimed" })} className="px-2.5 py-1 rounded bg-emerald-600 text-white font-semibold cursor-pointer">Approve</button>
-                      <button type="button" onClick={() => updateBusiness(b.id, { approvalStatus: "rejected" })} className="px-2.5 py-1 rounded bg-amber-600 text-white font-semibold cursor-pointer">Reject</button>
+                      <button
+                        type="button"
+                        disabled={b.approval_status === "approved"}
+                        onClick={() => updateBusiness(b.id, { approvalStatus: "approved", claimStatus: "claimed" })}
+                        className={`px-2.5 py-1 rounded font-semibold ${
+                          b.approval_status === "approved"
+                            ? "bg-emerald-100 text-emerald-800 border border-emerald-200 cursor-default"
+                            : "bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer"
+                        }`}
+                      >
+                        {b.approval_status === "approved" ? "Approved" : "Approve"}
+                      </button>
+                      <button
+                        type="button"
+                        disabled={b.approval_status === "rejected"}
+                        onClick={() => updateBusiness(b.id, { approvalStatus: "rejected" })}
+                        className={`px-2.5 py-1 rounded font-semibold ${
+                          b.approval_status === "rejected"
+                            ? "bg-amber-100 text-amber-800 border border-amber-200 cursor-default"
+                            : "bg-amber-600 hover:bg-amber-700 text-white cursor-pointer"
+                        }`}
+                      >
+                        {b.approval_status === "rejected" ? "Rejected" : "Reject"}
+                      </button>
                       <button
                         type="button"
                         onClick={async () => {

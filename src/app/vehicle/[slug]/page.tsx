@@ -104,6 +104,20 @@ export default async function VehicleDetailPage({
       <SiteHeader currentDistrictSlug={v.district_slug} />
 
       <main className="flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-8 space-y-10">
+        {v.status !== "active" && (
+          <div className="p-4 rounded-lg bg-amber-50 border border-amber-300 text-xs sm:text-sm text-amber-950 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <strong>Admin / Owner Preview Only:</strong> This listing is currently{" "}
+              <span className="uppercase font-bold">{v.status}</span> and is{" "}
+              <strong>not visible</strong> on public search or directory pages.
+              {v.rejection_reason ? ` Reason: ${v.rejection_reason}` : ""}
+            </div>
+            <Link href={user?.role === "admin" ? "/admin/" : "/dashboard/"} className="px-3 py-1 rounded bg-[#0B2D6B] text-white text-xs font-semibold">
+              Back to Dashboard
+            </Link>
+          </div>
+        )}
+
         {/* Breadcrumb */}
         <nav className="text-xs text-[#667085] flex flex-wrap items-center gap-1.5">
           <Link href="/" className="hover:text-[#0B2D6B]">Home</Link>
