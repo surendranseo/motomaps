@@ -25,6 +25,7 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import { HeroSearchWidget } from "@/components/search/HeroSearchWidget";
 import { VehicleCard } from "@/components/cards/VehicleCard";
 import { DistrictCard } from "@/components/cards/DistrictCard";
+import { MainCityCard } from "@/components/cards/MainCityCard";
 import { DealerCard } from "@/components/cards/DealerCard";
 import {
   getActiveBanners,
@@ -34,6 +35,7 @@ import {
   getBusinessCategoriesWithCounts,
   getCategoriesWithCounts,
   getLocalitiesByDistrictSlugOrAll,
+  getMainCitiesWithCounts,
   isFreeLaunchMode,
   searchBusinesses,
   searchDealers,
@@ -61,6 +63,7 @@ const CATEGORY_ICON_MAP: Record<string, React.ReactNode> = {
 export default async function HomePage() {
   const user = await getCurrentUser();
   const districts = getAllDistricts();
+  const mainCities = getMainCitiesWithCounts();
   const localities = getLocalitiesByDistrictSlugOrAll();
   const categories = getCategoriesWithCounts();
   const { brands, models } = getBrandsWithModels();
@@ -319,6 +322,22 @@ export default async function HomePage() {
             {previewDistricts.map((d) => (
               <DistrictCard key={d.id} district={d} />
             ))}
+          </div>
+
+          <div className="mt-10 pt-8 border-t border-[#E4E7EC] space-y-5">
+            <div>
+              <h3 className="text-xl sm:text-2xl font-extrabold text-[#0B2D6B] font-heading">
+                Major Tamil Nadu Cities &amp; Hubs
+              </h3>
+              <p className="mt-1 text-sm text-[#667085]">
+                Explore vehicles and automotive services in key towns including Hosur, Ooty, Kodaikanal, Pollachi, Kumbakonam, Nagercoil, Karaikudi, and Mamallapuram.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {mainCities.map((city) => (
+                <MainCityCard key={city.slug} city={city} />
+              ))}
+            </div>
           </div>
         </section>
 

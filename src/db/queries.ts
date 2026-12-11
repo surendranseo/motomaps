@@ -1,5 +1,6 @@
 import { getDb } from "./index";
 import { ensureSeeded } from "./seed";
+import { TAMIL_NADU_MAIN_CITIES, type MainCitySeed } from "@/data/tamilnadu-main-cities";
 
 export interface DistrictSummary {
   id: number;
@@ -222,6 +223,43 @@ export function getDistrictBySlug(slug: string) {
     localities,
     nearby,
   };
+}
+
+export interface MainCitySummary extends MainCitySeed {
+  activeVehiclesCount: number;
+  dealersCount: number;
+  businessesCount: number;
+}
+
+export function getMainCitiesWithCounts(): MainCitySummary[] {
+  ensureSeeded();
+  const db = getDb();
+  const rows = db
+    .prepare(
+      `SELECT d.slug,
+              (SELECT COUNT(*) FROM vehicles v WHERE v.district_id = d.id AND v.status = 'active') AS active_vehicles_count,
+              (SELECT COUNT(*) FROM dealers dl WHERE dl.district_id = d.id AND dl.approval_status = 'approved') AS dealers_count,
+              (SELECT COUNT(*) FROM businesses b WHERE b.district_id = d.id AND b.approval_status = 'approved') AS businesses_count
+       FROM districts d
+       WHERE d.is_active = 1`
+    )
+    .all() as {
+    slug: string;
+    active_vehicles_count: number;
+    dealers_count: number;
+    businesses_count: number;
+  }[];
+
+  const countsByDistrict = new Map(rows.map((r) => [r.slug, r]));
+  return TAMIL_NADU_MAIN_CITIES.map((city) => {
+    const counts = countsByDistrict.get(city.districtSlug);
+    return {
+      ...city,
+      activeVehiclesCount: counts?.active_vehicles_count ?? 0,
+      dealersCount: counts?.dealers_count ?? 0,
+      businessesCount: counts?.businesses_count ?? 0,
+    };
+  });
 }
 
 export function getCategoriesWithCounts() {

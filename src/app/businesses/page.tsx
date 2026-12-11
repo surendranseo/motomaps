@@ -6,6 +6,7 @@ import { BusinessDirectoryView } from "@/components/businesses/BusinessDirectory
 import {
   getAllDistricts,
   getBusinessCategoriesWithCounts,
+  getMainCitiesWithCounts,
   searchBusinesses,
 } from "@/db/queries";
 
@@ -28,6 +29,7 @@ export default async function BusinessesDirectoryPage({
 
   const categories = getBusinessCategoriesWithCounts();
   const districts = getAllDistricts();
+  const mainCities = getMainCitiesWithCounts();
   const businesses = searchBusinesses({ q: q || undefined, district: district || undefined });
 
   return (
@@ -40,6 +42,7 @@ export default async function BusinessesDirectoryPage({
           businesses={businesses}
           categories={categories}
           districts={districts}
+          mainCities={mainCities}
           activeDistrict={district}
           query={q}
         />

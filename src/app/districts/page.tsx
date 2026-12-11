@@ -3,19 +3,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
-import { getAllDistricts } from "@/db/queries";
+import { getAllDistricts, getMainCitiesWithCounts } from "@/db/queries";
 import { DistrictDirectoryClient } from "@/components/districts/DistrictDirectoryClient";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "All 38 Tamil Nadu Districts — Vehicles, Dealers & Automotive Services",
+  title: "All 38 Tamil Nadu Districts & Main Cities — Vehicles, Dealers & Services",
   description:
-    "Explore cars, bikes, commercial vehicles, dealers, and automotive service businesses across all 38 official districts of Tamil Nadu on MotorMap.",
+    "Explore cars, bikes, commercial vehicles, dealers, and automotive service businesses across all 38 official districts and main cities of Tamil Nadu on MotorMap.",
 };
 
 export default function DistrictsDirectoryPage() {
   const districts = getAllDistricts();
+  const mainCities = getMainCitiesWithCounts();
 
   return (
     <div className="min-h-screen flex flex-col bg-[#F5F7FA]">
@@ -39,7 +40,7 @@ export default function DistrictsDirectoryPage() {
         </section>
 
         <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-          <DistrictDirectoryClient districts={districts} />
+          <DistrictDirectoryClient districts={districts} mainCities={mainCities} />
         </section>
       </main>
 

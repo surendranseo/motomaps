@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Search } from "lucide-react";
-import type { BusinessCardData } from "@/db/queries";
+import type { BusinessCardData, MainCitySummary } from "@/db/queries";
 import { BusinessCard } from "@/components/cards/BusinessCard";
 
 export function BusinessDirectoryView({
@@ -10,6 +10,7 @@ export function BusinessDirectoryView({
   businesses,
   categories,
   districts,
+  mainCities = [],
   activeCategory = "",
   activeDistrict = "",
   query = "",
@@ -20,6 +21,7 @@ export function BusinessDirectoryView({
   businesses: BusinessCardData[];
   categories: { id: number; name: string; slug: string; activeCount: number }[];
   districts: { id: number; name: string; slug: string }[];
+  mainCities?: MainCitySummary[];
   activeCategory?: string;
   activeDistrict?: string;
   query?: string;
@@ -113,6 +115,39 @@ export function BusinessDirectoryView({
             </Link>
           ))}
         </div>
+
+        {mainCities.length > 0 && (
+          <div className="space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="text-sm font-bold text-[#0B2D6B] font-heading">Browse Services by Main Tamil Nadu City</h2>
+              <Link href="/districts/" className="text-xs font-semibold text-[#00A3FF] hover:text-[#0B2D6B]">
+                All 38 Districts →
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-2.5">
+              {mainCities.map((city) => (
+                <Link
+                  key={city.slug}
+                  href={`/businesses-in/${city.districtSlug}/`}
+                  className="group bg-white border border-[#E4E7EC] hover:border-[#FF6B00] rounded-lg overflow-hidden transition-all"
+                >
+                  <div className="aspect-video bg-[#EEF3FA] overflow-hidden">
+                    <img
+                      src={city.imagePath}
+                      alt={city.imageAlt}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                      loading="lazy"
+                    />
+                  </div>
+                  <div className="p-2">
+                    <p className="text-xs font-bold text-[#0B2D6B] truncate">{city.name.replace(" (Udhagamandalam)", "")}</p>
+                    <p className="text-[10px] text-[#FF6B00] font-semibold truncate">{city.tamilName}</p>
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         <p className="text-xs font-medium text-[#667085]">
           Showing {businesses.length} approved automotive {businesses.length === 1 ? "business" : "businesses"}
